@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name – Front-end Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5fb; --surface:#ffffff; --text:#0f1222; --muted:#505670; --line:#d9dded;
+  --blue:#3d4ff5; --blue-ink:#ffffff; --coral:#ff6b5a; --code:#0f1222; --code-ink:#dfe4ff;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --head:"Sora","Trebuchet MS",system-ui,sans-serif; --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b0d1a;--surface:#151933;--text:#eceefc;--muted:#9aa1c7;--line:#2a2f55;--blue:#8c99ff;--blue-ink:#0b0d1a;--code:#050610;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0b0d1a;--surface:#151933;--text:#eceefc;--muted:#9aa1c7;--line:#2a2f55;--blue:#8c99ff;--blue-ink:#0b0d1a;--code:#050610;color-scheme:dark}
+html{scroll-padding-top:5rem;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.025em;line-height:1.08}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.sec-head{max-width:38rem;margin-bottom:2.5rem}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.9rem)}
+.sec-head p{color:var(--muted);margin:.9rem 0 0}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:.85rem 0}
+.logo{font:800 1.2rem var(--head);text-decoration:none}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--blue)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:.45rem .8rem;font:700 .95rem var(--body);cursor:pointer}
+
+.btn{display:inline-block;background:var(--blue);color:var(--blue-ink);font-weight:700;padding:.85rem 1.5rem;border-radius:10px;text-decoration:none;border:2px solid var(--blue);cursor:pointer;font:700 1rem var(--body)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--text)}
+.btn:hover{transform:translateY(-2px)}
+
+.hero{padding:clamp(3rem,9vw,7rem) 0 2rem}
+.hero h1{font-size:clamp(2.5rem,7.5vw,5.6rem);font-weight:800;max-width:15ch}
+.hero p{max-width:38rem;color:var(--muted);font-size:1.2rem;margin:1.5rem 0 2rem}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3.5rem;border-top:1px solid var(--line);padding-top:1.8rem}
+.stats strong{display:block;font:800 clamp(1.5rem,4vw,2.4rem) var(--head);color:var(--blue)}
+.stats span{color:var(--muted);font-size:.95rem}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2rem;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+.panel h3{font-size:1.1rem;margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{border:2px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:.45rem 1rem;font:500 .95rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:var(--blue-ink);font-weight:700}
+pre{background:var(--code);color:var(--code-ink);border-radius:10px;padding:1rem;margin:0;overflow-x:auto;font:.88rem/1.6 ui-monospace,Menlo,Consolas,monospace}
+.stage{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:1.5rem;display:grid;place-items:center;min-height:380px;overflow:hidden}
+
+/* the cloned unit: all styling comes from publisher tokens */
+.unit{--p-bg:#fff;--p-ink:#111;--p-accent:#c9a227;--p-font:Georgia,serif;
+  background:var(--p-bg);color:var(--p-ink);font-family:var(--p-font);border-radius:10px;overflow:hidden;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:max-width .25s}
+.unit[data-size="s"]{max-width:280px}
+.unit[data-size="m"]{max-width:380px}
+.unit[data-size="l"]{max-width:560px;flex-direction:row}
+.unit .img{background:var(--p-accent);min-height:120px;flex:1}
+.unit[data-size="l"] .img{flex:0 0 40%}
+.unit .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.unit .pub{font-weight:700;font-size:.85rem;color:var(--p-accent);filter:brightness(.8)}
+.unit h4{margin:0;font-size:1.2rem;line-height:1.2}
+.unit[data-size="s"] h4{font-size:1rem}
+.unit .go{align-self:flex-start;background:var(--p-accent);color:var(--p-bg);padding:.4rem .9rem;border-radius:4px;font-weight:700;font-size:.9rem;text-decoration:none;margin-top:.3rem}
+.unit .go{color:var(--p-ink)}
+
+/* work */
+.work{display:grid;gap:1.2rem}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.item h3{font-size:1.35rem}
+.big{font:800 clamp(1.6rem,3.5vw,2.2rem) var(--head);color:var(--coral);margin-top:.6rem;display:block}
+.item p{margin:0;color:var(--muted)}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.tags span{border:1px solid var(--line);border-radius:6px;padding:.15rem .6rem;font-size:.88rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.skills div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.2rem}
+.skills h3{font-size:1.05rem;margin-bottom:.4rem}
+.skills p{margin:0;color:var(--muted);font-size:.97rem}
+
+.contact{background:var(--blue);color:var(--blue-ink);border-radius:24px;padding:clamp(2rem,6vw,4rem);text-align:left}
+.contact h2{font-size:clamp(1.9rem,5vw,3.2rem);max-width:18ch}
+.contact p{margin:1rem 0 1.6rem;max-width:34rem}
+.contact .btn{background:var(--blue-ink);color:var(--blue);border-color:var(--blue-ink)}
+footer{padding:2rem 0;color:var(--muted);font-size:.95rem}
+
+@media (max-width:860px){
+  .demo,.item{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  header .wrap{position:relative}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:1rem 1.25rem}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:1rem}
+  .stats{grid-template-columns:1fr;gap:1.2rem}
+  .unit[data-size="l"]{flex-direction:column}
+  .unit[data-size="l"] .img{flex:none;min-height:110px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.unit{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Your Name</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul><li><a href="#demo">Live demo</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>I turn repetitive front-end work into one click.</h1>
+    <p>I’m a front-end developer who builds responsive interfaces in HTML, CSS and JavaScript, then automates the slow parts with AI-assisted workflows. Now growing into Next.js.</p>
+    <div class="cta-row"><a class="btn" href="#demo">Try the live demo</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <div class="stats">
+      <div><strong>~90%</strong><span>Figma similarity from AI-assisted automation</span></div>
+      <div><strong>2 hrs → 15 min</strong><span>to build a social feed unit</span></div>
+      <div><strong>50 → 20 min</strong><span>to clone a framework template</span></div>
+    </div>
+  </div>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Try it: clone a unit for any publisher</h2>
+        <p>A simplified version of my Clone Framework tool. Pick a size and a publisher, and the same component restyles itself from that publisher’s design tokens.</p>
+      </div>
+      <div class="demo">
+        <div class="panel">
+          <h3>Page size</h3>
+          <div class="chips" id="sizes" role="group" aria-label="Page size">
+            <button class="chip" data-v="s" aria-pressed="false">Small</button>
+            <button class="chip" data-v="m" aria-pressed="true">Medium</button>
+            <button class="chip" data-v="l" aria-pressed="false">Large</button>
+          </div>
+          <h3>Publisher</h3>
+          <div class="chips" id="pubs" role="group" aria-label="Publisher">
+            <button class="chip" data-v="ledger" aria-pressed="true">Daily Ledger</button>
+            <button class="chip" data-v="pulse" aria-pressed="false">Pulse Sports</button>
+            <button class="chip" data-v="green" aria-pressed="false">Greenroom</button>
+          </div>
+          <h3>Tokens applied</h3>
+          <pre id="tokens" aria-live="polite"></pre>
+        </div>
+        <div class="stage">
+          <article class="unit" id="unit" data-size="m">
+            <div class="img"></div>
+            <div class="body">
+              <span class="pub" id="uPub">Daily Ledger</span>
+              <h4>Why small teams are shipping faster with design tokens</h4>
+              <a class="go" href="#demo">Read the story</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head"><h2>Selected work</h2><p>Tools I built to remove repetitive steps from front-end delivery.</p></div>
+      <div class="work">
+        <div class="item"><div><h3>Social Feed Unit automation</h3><span class="big">~90% match</span></div>
+          <div><p>An AI-assisted workflow that turns a Figma design into a working unit with about 90% visual similarity. Structured prompting cut the first implementation from roughly 2 hours to 10–15 minutes.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>AI prompting</span></div></div></div>
+        <div class="item"><div><h3>Clone Framework tool</h3><span class="big">45 → 20 min</span></div>
+          <div><p>Fetches every page for a framework ID, lets users choose page sizes and publishers (each mapped to color and font tokens), then clones the framework and generates a customized template automatically.</p><div class="tags"><span>JavaScript</span><span>Design tokens</span><span>Automation</span></div></div></div>
+        <div class="item"><div><h3>Article Reric Automation</h3><span class="big">0 manual edits</span></div>
+          <div><p>Automatically fills article titles and redirection links into the base code, removing a repetitive manual update from every release.</p><div class="tags"><span>JavaScript</span><span>Automation</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>What I work with</h2></div>
+      <div class="skills">
+        <div><h3>HTML and CSS</h3><p>Responsive layouts with Flexbox and Grid, built from design files.</p></div>
+        <div><h3>JavaScript</h3><p>Reusable UI components and automation scripts.</p></div>
+        <div><h3>AI-assisted development</h3><p>Structured prompting that turns designs into code faster.</p></div>
+        <div><h3>Next.js</h3><p>Currently learning, with React and routing basics in progress.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Let’s build something that ships faster.</h2>
+        <p>I’m looking for a junior front-end or Next.js role where I can keep automating the boring parts.</p>
+        <a class="btn" href="mailto:nikshitavasu@gmail.com">nikshitavasu@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Your Name. Built with HTML, CSS and JavaScript.</div></footer>
+
+<script>
+const T={
+  ledger:{name:'Daily Ledger',bg:'#fbf8ef',ink:'#14213d',accent:'#c9a227',font:'Georgia, serif'},
+  pulse:{name:'Pulse Sports',bg:'#ffffff',ink:'#111111',accent:'#e63946',font:'"Arial Black", Impact, sans-serif'},
+  green:{name:'Greenroom',bg:'#e9f5ee',ink:'#12372a',accent:'#4fb286',font:'"Trebuchet MS", sans-serif'}
+};
+let size='m',pub='ledger';
+const unit=document.getElementById('unit');
+function render(){
+  const t=T[pub];
+  unit.dataset.size=size;
+  unit.style.setProperty('--p-bg',t.bg);unit.style.setProperty('--p-ink',t.ink);
+  unit.style.setProperty('--p-accent',t.accent);unit.style.setProperty('--p-font',t.font);
+  document.getElementById('uPub').textContent=t.name;
+  document.getElementById('tokens').textContent=
+`publisher: "${t.name}"
+size:      ${{s:'small',m:'medium',l:'large'}[size]}
+--p-bg:     ${t.bg};
+--p-ink:    ${t.ink};
+--p-accent: ${t.accent};
+--p-font:   ${t.font};`;
+}
+function wire(id,set){
+  document.querySelectorAll('#'+id+' .chip').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    set(b.dataset.v);render();
+  }));
+}
+wire('sizes',v=>size=v);wire('pubs',v=>pub=v);render();
+const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded',false)}));
+</script>
+</body>
+</html>
